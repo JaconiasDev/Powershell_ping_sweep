@@ -31,8 +31,6 @@ Write-Host "*******************************************************" -Foreground
 $data = Get-Date -Format "yyyy-MM-dd_HH-mm"
 
 
-#New-Item -Path ".\host_ativos_$data.txt" -ItemType "File"
-
 try {
     foreach ($H in $(1..10)) {
         $ping_swp =  ping -n 1 -w 1 "$REDE.$H" | Select-String "bytes=32"
