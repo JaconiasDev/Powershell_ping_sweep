@@ -33,17 +33,21 @@ $data = Get-Date -Format "yyyy-MM-dd_HH-mm"
 
 #New-Item -Path ".\host_ativos_$data.txt" -ItemType "File"
 
+try {
+    foreach ($H in $(1..10)) {
+        $ping_swp =  ping -n 1 -w 1 "$REDE.$H" | Select-String "bytes=32"
 
-foreach ($H in $(1..10)) {
-
-   $ping_swp =  ping -n 1 "$REDE.$H" | Select-String "bytes=32"
-
-   if ($ping_swp -match "bytes=32"){
-    Write-Host "[+] - IP [$REDE.$H] =>  ATIVO " -ForegroundColor Green
+       if ($ping_swp -match "bytes=32"){
+        Write-Host "[+] - IP [$REDE.$H] =>  ATIVO " -ForegroundColor Green
  
-    $ping_swp.Line.Split(" ")[2] -replace ":","" | Out-File -FilePath ".\host_ativos_$data.txt" -Append
+        $ping_swp.Line.Split(" ")[2] -replace ":","" | ConvertTo-Json -Depth 100  | Out-File -FilePath ".\host_ativos_$data.json" -Append
+       }
 
-   }
+    }
+
+
+} catch {
+ 
+ Write-Host "Erro ao executar o Script ..."
 
 }
-
